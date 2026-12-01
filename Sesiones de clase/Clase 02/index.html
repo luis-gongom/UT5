@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1</title>    
+</head>
+    <link rel="stylesheet" href="estilo-ejercicios.css">
+</head>
+
+<body>
+    <div id="ejercicio-contenedor">
+        <form id="formulario">
+            <label>Nombre: <input type="text" id="nombre"></label>
+            <label>Edad: <input type="number" id="edad" min="18" max="99"></label>
+            <label>E-mail: <input type="email" id="email"></label>
+            <label>Pais: <select name="pais" id="pais" required>
+                <option value="es">España</option>
+                <option value="mx">México</option>
+                <option value="ar">Argentina</option>
+                <option value="co">Colombia</option>
+            </select></label>
+            <label>Apto: <input type="checkbox" id="apto"></label>
+            <button type="submit">Enviar</button>
+        </form>
+        <div id="mensajes"></div>
+        <div id="listados"></div>
+    </div>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
