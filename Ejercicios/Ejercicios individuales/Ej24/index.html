@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 23</title>
+    <link rel="stylesheet" href="estilo-ejercicios.css">
+</head>
+<body>
+    <div class="ejercicio-contenedor">
+    <form id="formulario"></form>
+    <label for="nombre"> Introduce nombre del participante: </label>
+    <input type="text" id="nombre">
+    <br>
+    <label for="apellido"> Introduce apellido del participante: </label>
+    <input type="text" id="apellido">
+    <br>
+    <label for="edad"> Introduce edad del participante: </label>
+    <input type="number" id="edad">
+    <br>
+    <button type="button" id="boton">Agregar participante</button>
+    <h2>Lista de participantes:</h2>
+    <table id="tabla" border="1">
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Edad</th>
+        </tr>
+    </table>
+    <button id="mayores">Mostrar solo mayores de edad</button> <button id="menores">Mostrar solo menores de edad</button>
+    <div id="resultados"></div>
+    </div>
+<script src="js/app.js" type="module"></script>
+</body>
+</html>
