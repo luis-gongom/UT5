@@ -86,7 +86,7 @@ export let OrdenarAutor = () => {
     return libros.sort((a, b)=> a.autor.localeCompare(b.autor, "es"));
 }
 export let OrdenarAnio = () => {
-    return libros.sort((a, b)=> a.anio > b.anio);
+    return libros.sort((a, b)=> a.anio - b.anio);
 }
 export let OrdenarGenero = () => {
     return libros.sort((a, b)=> a.genero.localeCompare(b.genero, "es"));
