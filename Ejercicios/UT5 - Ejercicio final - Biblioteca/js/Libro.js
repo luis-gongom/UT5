@@ -5,7 +5,7 @@ export class Libro {
     this.titulo = titulo;
     this.autor = autor;
     this.isbn = isbn;
-    this.anio = anio;
+    this.anio = Number(anio);
     this.genero = genero;
     this.leido = leido;
   }
