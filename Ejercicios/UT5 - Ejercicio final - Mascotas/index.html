@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión de mascotas - Protectora</title>
+        <link rel="stylesheet" href="estilo-ejercicios.css">
+    </head>
+    <body>
+        <div id="ejercicio-contenedor">
+            <div id="cabecera">
+                <h1>Gestión de mascotas de una protectora</h1>
+                <p>Registra, consulta y administra las mascotas de la protectora.</p>
+            </div>
+
+            <div class="bloque" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">Registro de mascotas</h2>
+                <form id="form-mascota" novalidate>
+                    <div>
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" aria-describedby="error-nombre" required>
+                        <span class="mensaje-error" id="error-nombre" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="especie">Especie:</label>
+                        <select id="especie" name="especie" aria-describedby="error-especie" required>
+                            <option value="">-- Selecciona una especie --</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Conejo">Conejo</option>
+                            <option value="Ave">Ave</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                        <span class="mensaje-error" id="error-especie" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="raza">Raza:</label>
+                        <input type="text" id="raza" name="raza" aria-describedby="error-raza" required>
+                        <span class="mensaje-error" id="error-raza" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="edad">Edad (años):</label>
+                        <input type="number" id="edad" name="edad" min="0" max="30" step="1" aria-describedby="error-edad" required>
+                        <span class="mensaje-error" id="error-edad" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="fecha-ingreso">Fecha de ingreso:</label>
+                        <input type="date" id="fecha-ingreso" name="fechaIngreso" aria-describedby="error-fecha-ingreso" required>
+                        <span class="mensaje-error" id="error-fecha-ingreso" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="estado">Estado:</label>
+                        <select id="estado" name="estado" aria-describedby="error-estado" required>
+                            <option value="">-- Selecciona un estado --</option>
+                            <option value="En acogida">En acogida</option>
+                            <option value="En proceso de adopción">En proceso de adopción</option>
+                            <option value="Adoptada">Adoptada</option>
+                        </select>
+                        <span class="mensaje-error" id="error-estado" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo-checkbox">
+                        <input type="checkbox" id="vacunada" name="vacunada">
+                        <label for="vacunada">Mascota vacunada</label>
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" id="btn-guardar">Registrar mascota</button>
+                        <button type="reset" id="btn-limpiar">Limpiar formulario</button>
+                    </div>
+                    <p id="mensaje-formulario" class="mensaje-formulario" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div id="controles-mascotas" class="bloque" aria-labelledby="titulo-controles">
+                <h2 id="titulo-controles">Búsqueda, filtros y ordenación</h2>
+                <div class="rejilla-controles">
+                    <div>
+                        <label for="buscar-mascota">Buscar por nombre o raza:</label>
+                        <input type="search" id="buscar-mascota" name="buscarMascota" placeholder="Escribe un nombre o raza">
+                    </div>
+
+                    <div>
+                        <label for="filtro-especie">Filtrar por especie:</label>
+                        <select id="filtro-especie" name="filtroEspecie">
+                            <option value="">Todas las especies</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Conejo">Conejo</option>
+                            <option value="Ave">Ave</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtro-estado">Filtrar por estado:</label>
+                        <select id="filtro-estado" name="filtroEstado">
+                            <option value="">Todos los estados</option>
+                            <option value="En acogida">En acogida</option>
+                            <option value="En proceso de adopción">En proceso de adopción</option>
+                            <option value="Adoptada">Adoptada</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtro-vacunacion">Filtrar por vacunación:</label>
+                        <select id="filtro-vacunacion" name="filtroVacunacion">
+                            <option value="todos">Todas las mascotas</option>
+                            <option value="true">Vacunadas</option>
+                            <option value="false">Sin vacunar</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="orden-campo">Ordenar por:</label>
+                        <select id="orden-campo" name="ordenCampo">
+                            <option value="nombre">Nombre</option>
+                            <option value="especie">Especie</option>
+                            <option value="edad">Edad</option>
+                            <option value="fechaIngreso">Fecha de ingreso</option>
+                            <option value="estado">Estado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-controles">
+                    <button type="button" id="btn-restablecer" class="boton-secundario">
+                        Restablecer colección inicial
+                    </button>
+                </div>
+            </div>
+
+            <div id="lista-mascotas" class="bloque" aria-labelledby="titulo-listado">
+                <h2 id="titulo-listado">Mascotas registradas</h2>
+                <div class="tabla-contenedor">
+                    <table id="tabla-mascotas">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Especie</th>
+                                <th scope="col">Raza</th>
+                                <th scope="col">Edad</th>
+                                <th scope="col">Fecha de ingreso</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Vacunación</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-mascotas"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="estadisticas" class="bloque" aria-labelledby="titulo-estadisticas">
+                <h2 id="titulo-estadisticas">Estadísticas de la protectora</h2>
+                <div class="rejilla-estadisticas">
+                    <div class="panel-estadistica">
+                        <h3>Resumen general</h3>
+                        <p>Total de mascotas: <strong id="total-mascotas">0</strong></p>
+                        <p>Edad media: <strong id="edad-media">0</strong></p>
+                        <p>Mascotas de mayor edad: <strong id="mascotas-mayores">—</strong></p>
+                        <p>Mascotas de menor edad: <strong id="mascotas-menores">—</strong></p>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Mascotas por especie</h3>
+                        <ul>
+                            <li>Perro: <strong id="total-perros">0</strong></li>
+                            <li>Gato: <strong id="total-gatos">0</strong></li>
+                            <li>Conejo: <strong id="total-conejos">0</strong></li>
+                            <li>Ave: <strong id="total-aves">0</strong></li>
+                            <li>Otros: <strong id="total-otros">0</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Situación de las mascotas</h3>
+                        <p>En acogida: <strong id="total-acogida">0</strong></p>
+                        <p>En proceso de adopción: <strong id="total-proceso-adopcion">0</strong></p>
+                        <p>Adoptadas: <strong id="total-adoptadas">0</strong></p>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Estado de vacunación</h3>
+                        <p>Vacunadas: <strong id="total-vacunadas">0</strong></p>
+                        <p>Sin vacunar: <strong id="total-sin-vacunar">0</strong></p>
+                        <p>Porcentaje vacunado: <strong id="porcentaje-vacunadas">0 %</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="module" src="app.js"></script>
+    </body>
+</html>
