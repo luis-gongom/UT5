@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión de una colección de películas</title>
+        <link rel="stylesheet" href="estilo-ejercicios.css">
+    </head>
+    <body>
+        <div id="ejercicio-contenedor">
+            <div id="cabecera">
+                <h1>Gestión de una colección de películas</h1>
+                <p>Registra, consulta y administra tu colección personal de películas.</p>
+            </div>
+
+            <div class="bloque" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">Registro de películas</h2>
+                <form id="form-pelicula" novalidate>
+                    <div>
+                        <label for="titulo">Título:</label>
+                        <input
+                            type="text"
+                            id="titulo"
+                            name="titulo"
+                            aria-describedby="error-titulo"
+                            required
+                        >
+                        <span class="mensaje-error" id="error-titulo" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="director">Director:</label>
+                        <input
+                            type="text"
+                            id="director"
+                            name="director"
+                            aria-describedby="error-director"
+                            required
+                        >
+                        <span class="mensaje-error" id="error-director" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="anio">Año de estreno:</label>
+                        <input
+                            type="number"
+                            id="anio"
+                            name="anio"
+                            min="1888"
+                            step="1"
+                            aria-describedby="error-anio"
+                            required
+                        >
+                        <span class="mensaje-error" id="error-anio" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="genero">Género:</label>
+                        <select id="genero" name="genero" aria-describedby="error-genero" required>
+                            <option value="">-- Selecciona un género --</option>
+                            <option value="Acción">Acción</option>
+                            <option value="Ciencia ficción">Ciencia ficción</option>
+                            <option value="Comedia">Comedia</option>
+                            <option value="Crimen">Crimen</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Animación">Animación</option>
+                            <option value="Terror">Terror</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                        <span class="mensaje-error" id="error-genero" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="duracion">Duración (minutos):</label>
+                        <input
+                            type="number"
+                            id="duracion"
+                            name="duracion"
+                            min="1"
+                            max="500"
+                            step="1"
+                            aria-describedby="error-duracion"
+                            required
+                        >
+                        <span class="mensaje-error" id="error-duracion" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo-checkbox">
+                        <input type="checkbox" id="vista" name="vista">
+                        <label for="vista">Ya he visto esta película</label>
+                    </div>
+
+                    <div class="campo-checkbox">
+                        <input type="checkbox" id="favorita" name="favorita">
+                        <label for="favorita">Marcar como película favorita</label>
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" id="btn-guardar">Registrar película</button>
+                        <button type="reset" id="btn-limpiar">Limpiar formulario</button>
+                    </div>
+                    <p id="mensaje-formulario" class="mensaje-formulario" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div id="controles-peliculas" class="bloque" aria-labelledby="titulo-controles">
+                <h2 id="titulo-controles">Búsqueda, filtros y ordenación</h2>
+                <div class="rejilla-controles">
+                    <div>
+                        <label for="buscar-pelicula">Buscar por título o director:</label>
+                        <input
+                            type="search"
+                            id="buscar-pelicula"
+                            name="buscarPelicula"
+                            placeholder="Escribe un título o director"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="filtro-genero">Filtrar por género:</label>
+                        <select id="filtro-genero" name="filtroGenero">
+                            <option value="">Todos los géneros</option>
+                            <option value="Acción">Acción</option>
+                            <option value="Ciencia ficción">Ciencia ficción</option>
+                            <option value="Comedia">Comedia</option>
+                            <option value="Crimen">Crimen</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Animación">Animación</option>
+                            <option value="Terror">Terror</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtro-visionado">Filtrar por visionado:</label>
+                        <select id="filtro-visionado" name="filtroVisionado">
+                            <option value="todos">Todas las películas</option>
+                            <option value="true">Películas vistas</option>
+                            <option value="false">Pendientes de visionado</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtro-favoritas">Filtrar por favoritas:</label>
+                        <select id="filtro-favoritas" name="filtroFavoritas">
+                            <option value="todos">Todas las películas</option>
+                            <option value="true">Películas favoritas</option>
+                            <option value="false">Películas no favoritas</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="orden-campo">Ordenar por:</label>
+                        <select id="orden-campo" name="ordenCampo">
+                            <option value="titulo">Título</option>
+                            <option value="director">Director</option>
+                            <option value="anio">Año de estreno</option>
+                            <option value="duracion">Duración</option>
+                            <option value="genero">Género</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-controles">
+                    <button type="button" id="btn-restablecer" class="boton-secundario">
+                        Restablecer colección inicial
+                    </button>
+                </div>
+            </div>
+
+            <div id="lista-peliculas" class="bloque" aria-labelledby="titulo-listado">
+                <h2 id="titulo-listado">Películas registradas</h2>
+                <div class="tabla-contenedor">
+                    <table id="tabla-peliculas">
+                        <thead>
+                            <tr>
+                                <th scope="col">Título</th>
+                                <th scope="col">Director</th>
+                                <th scope="col">Año</th>
+                                <th scope="col">Género</th>
+                                <th scope="col">Duración</th>
+                                <th scope="col">Visionado</th>
+                                <th scope="col">Favorita</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-peliculas"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="estadisticas" class="bloque" aria-labelledby="titulo-estadisticas">
+                <h2 id="titulo-estadisticas">Estadísticas de la filmoteca</h2>
+                <div class="rejilla-estadisticas">
+                    <div class="panel-estadistica">
+                        <h3>Resumen general</h3>
+                        <p>Total de películas: <strong id="total-peliculas">0</strong></p>
+                        <p>Duración media: <strong id="duracion-media">0</strong></p>
+                        <p>Películas más antiguas: <strong id="peliculas-antiguas">—</strong></p>
+                        <p>Películas más recientes: <strong id="peliculas-recientes">—</strong></p>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Películas por género</h3>
+                        <ul>
+                            <li>Acción: <strong id="total-accion">0</strong></li>
+                            <li>Ciencia ficción: <strong id="total-ciencia-ficcion">0</strong></li>
+                            <li>Comedia: <strong id="total-comedia">0</strong></li>
+                            <li>Crimen: <strong id="total-crimen">0</strong></li>
+                            <li>Drama: <strong id="total-drama">0</strong></li>
+                            <li>Animación: <strong id="total-animacion">0</strong></li>
+                            <li>Terror: <strong id="total-terror">0</strong></li>
+                            <li>Otros: <strong id="total-otros">0</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Estado de visionado</h3>
+                        <p>Películas vistas: <strong id="peliculas-vistas">0</strong></p>
+                        <p>Pendientes de visionado: <strong id="peliculas-pendientes">0</strong></p>
+                        <p>Porcentaje visto: <strong id="porcentaje-vistas">0 %</strong></p>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Películas favoritas</h3>
+                        <p>Favoritas: <strong id="peliculas-favoritas">0</strong></p>
+                        <p>No favoritas: <strong id="peliculas-no-favoritas">0</strong></p>
+                        <p>Porcentaje favorito: <strong id="porcentaje-favoritas">0 %</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
